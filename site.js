@@ -199,7 +199,8 @@
   // motion keep the plain stacked steps, which is also the no-script layout.
   function setUpStory() {
     const story = document.querySelector('.story');
-    if (!story || reduceMotion) return;
+    // No step has a phone (the map shots were removed): nothing to pin.
+    if (!story || reduceMotion || !story.querySelector('.story-step .phone')) return;
 
     const wide = window.matchMedia('(min-width: 768px) and (min-height: 600px)');
     const steps = [...story.querySelectorAll('.story-step')];

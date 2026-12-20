@@ -1,17 +1,19 @@
-/* Colors and radii are copied from the app's constants/theme.js. Keep them in
-   sync by hand, same as the legal text. Spacing uses only the scale below. */
+/* Colors and radii are copied from the app's constants/theme.js (the 1.0.3
+   look, Fall and Winter palette). Keep them in sync by hand, same as the legal
+   text. Spacing uses only the scale below. */
 :root {
-  --evergreen: #0e1710; /* darkTheme.background */
-  --card: #16231a; /* darkTheme.surface */
-  --lawn: #7fd08a; /* darkTheme.green700: on dark only, never text on light */
-  --deep: #1f5c33; /* lightTheme.green700: links and buttons on light */
-  --mist: #f3f7f4; /* lightTheme.surface */
-  --paper: #ffffff; /* lightTheme.background */
-  --ink: #16241a; /* textPrimary on light */
-  --stone: #5c6b60; /* textSecondary on light */
-  --sage: #9bafa0; /* textSecondary on dark */
-  --sun: #d4af37; /* Premium gold: mainly for Premium, as in the app */
-  --line: #4c9a5d; /* the app's field and card border */
+  --ink: #13323b; /* ink: text, and the dark sections */
+  --ink-secondary: #566c74; /* inkSecondary: secondary text on light, field edges */
+  --ground: #f6f3ee; /* ground (cream): the page, and text on ink */
+  --peach: #fee8dd; /* backdropWarm: the light doors on Home */
+  --white: #ffffff; /* white: cards and fields */
+  --accent: #f39b87; /* accent (salmon): the main buttons, with ink text */
+  --sky-text: #1f6fb8; /* SKY_ON_LIGHT: links and focus on light */
+  --sky-on-ink: #9ad5ff; /* SKY_ON_SMOKE: links and focus on ink */
+  --sand: #ddd5c6; /* chipBorder: dividers, and secondary text on ink */
+  --premium: #fbd08e; /* premium: the Premium tab */
+  --danger: #a8322b; /* danger: errors */
+  --success: #0b7f3d; /* success: the waitlist check */
 
   --radius-control: 4px; /* buttons, inputs */
   --radius-card: 8px; /* cards, panels */
@@ -38,7 +40,7 @@
   --header: 52px;
   --gutter: var(--s24);
   --section: var(--s96);
-  --focus: var(--deep);
+  --focus: var(--sky-text);
 }
 
 @media (min-width: 768px) {
@@ -75,7 +77,7 @@ body {
   min-height: 100vh;
   min-height: 100svh;
   margin: 0;
-  background: var(--mist);
+  background: var(--ground);
   color: var(--ink);
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: var(--text-body);
@@ -146,7 +148,7 @@ p {
 }
 
 a {
-  color: var(--deep);
+  color: var(--sky-text);
   text-underline-offset: 3px;
 }
 
@@ -156,13 +158,13 @@ a {
 }
 
 .on-dark {
-  --focus: var(--lawn);
-  background: var(--evergreen);
-  color: var(--mist);
+  --focus: var(--sky-on-ink);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .on-dark a:not(.button) {
-  color: var(--lawn);
+  color: var(--sky-on-ink);
 }
 
 .wrap {
@@ -192,8 +194,8 @@ a {
   z-index: 40;
   padding: var(--s12) var(--s16);
   border-radius: var(--radius-control);
-  background: var(--paper);
-  color: var(--deep);
+  background: var(--white);
+  color: var(--sky-text);
   font-weight: 700;
   transform: translateY(-200%);
 }
@@ -220,33 +222,33 @@ a {
 }
 
 .button-lawn {
-  background: var(--lawn);
-  color: var(--evergreen);
+  background: var(--accent);
+  color: var(--ink);
 }
 
 .button-deep {
-  background: var(--deep);
-  color: var(--paper);
+  background: var(--accent);
+  color: var(--ink);
 }
 
 /* Header. On Home it sits over the hero and is transparent until the visitor
    scrolls past it; everywhere else it's solid from the start. The solid layer
    is a pseudo-element so the change animates opacity, not background. */
 .site-header {
-  --focus: var(--lawn);
+  --focus: var(--sky-on-ink);
   position: sticky;
   top: 0;
   z-index: 20;
   flex: none;
   height: var(--header);
-  color: var(--mist);
+  color: var(--ground);
 }
 
 .site-header::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--evergreen);
+  background: var(--ink);
   transition: opacity 0.2s ease;
 }
 
@@ -273,7 +275,7 @@ body[data-hero] .site-header {
   align-items: center;
   min-height: 44px;
   margin-right: auto;
-  color: var(--mist);
+  color: var(--ground);
   font-size: 1.125rem;
   font-weight: 800;
   letter-spacing: -0.01em;
@@ -288,7 +290,7 @@ body[data-hero] .site-header {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--mist);
+  color: var(--ground);
   font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
@@ -339,7 +341,7 @@ body[data-hero] .site-header {
 
 /* Phone menu */
 .menu {
-  --focus: var(--lawn);
+  --focus: var(--sky-on-ink);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -349,8 +351,8 @@ body[data-hero] .site-header {
   margin: 0;
   padding: 0 var(--gutter) var(--s32);
   border: 0;
-  background: var(--evergreen);
-  color: var(--mist);
+  background: var(--ink);
+  color: var(--ground);
   overscroll-behavior: contain;
 }
 
@@ -361,7 +363,7 @@ body[data-hero] .site-header {
 }
 
 .menu::backdrop {
-  background: var(--evergreen);
+  background: var(--ink);
 }
 
 .menu-top {
@@ -381,8 +383,8 @@ body[data-hero] .site-header {
   display: flex;
   align-items: center;
   min-height: var(--s64);
-  border-bottom: 1px solid var(--card);
-  color: var(--mist);
+  border-bottom: 1px solid var(--ink-secondary);
+  color: var(--ground);
   font-size: var(--text-section);
   font-weight: 700;
   text-decoration: none;
@@ -405,7 +407,7 @@ body[data-hero] .site-header {
 .clip {
   position: relative;
   overflow: hidden;
-  background: var(--evergreen);
+  background: var(--ink);
 }
 
 .clip img,
@@ -428,7 +430,7 @@ body[data-hero] .site-header {
 
 /* A dark fill with a light edge, so it reads on any picture behind it. */
 .clip-toggle {
-  --focus: var(--lawn);
+  --focus: var(--sky-on-ink);
   position: absolute;
   right: var(--gutter);
   bottom: var(--s16);
@@ -439,16 +441,16 @@ body[data-hero] .site-header {
   width: 44px;
   height: 44px;
   padding: 0;
-  border: 2px solid var(--mist);
+  border: 2px solid var(--ground);
   border-radius: var(--radius-control);
-  background: var(--evergreen);
-  color: var(--mist);
+  background: var(--ink);
+  color: var(--ground);
   cursor: pointer;
 }
 
 /* The dark gap keeps the green focus ring readable on a pale picture. */
 .clip-toggle:focus-visible {
-  box-shadow: 0 0 0 2px var(--evergreen);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 /* Phone frame: a plain CSS outline for real screenshots. Radii are percentages
@@ -457,13 +459,13 @@ body[data-hero] .site-header {
   aspect-ratio: 1170 / 2532;
   padding: 2.2%;
   border-radius: 13% / 6%;
-  background: #060a07;
-  box-shadow: 0 var(--s16) var(--s48) rgb(14 23 16 / 28%);
+  background: var(--ink);
+  box-shadow: 0 var(--s16) var(--s48) color-mix(in srgb, var(--ink) 28%, transparent);
 }
 
 .on-dark .phone,
 .door-teens .phone {
-  box-shadow: 0 0 0 1px rgb(243 247 244 / 18%);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ground) 18%, transparent);
 }
 
 .phone img,
@@ -481,8 +483,8 @@ body[data-hero] .site-header {
   justify-content: center;
   gap: var(--s4);
   padding: var(--s8);
-  background: var(--card);
-  color: var(--sage);
+  background: var(--ink);
+  color: var(--sand);
   font-size: 0.75rem;
   line-height: 1.3;
   text-align: center;
@@ -491,14 +493,14 @@ body[data-hero] .site-header {
 
 /* Home hero */
 .hero {
-  --focus: var(--lawn);
+  --focus: var(--sky-on-ink);
   position: relative;
   display: flex;
   align-items: flex-end;
   min-height: 100vh;
   min-height: 100svh;
-  background: var(--evergreen);
-  color: var(--mist);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .hero .clip {
@@ -513,8 +515,8 @@ body[data-hero] .site-header {
   /* Tuned by measuring the real frames: the top band keeps the header at AA over
      the bright sky, the lower band keeps the hero text at AA. */
   background:
-    linear-gradient(to bottom, rgb(14 23 16 / 68%) 0, rgb(14 23 16 / 58%) 56px, rgb(14 23 16 / 0%) 160px),
-    linear-gradient(to top, rgb(14 23 16 / 54%) 0%, rgb(14 23 16 / 50%) 40%, rgb(14 23 16 / 42%) 62%, rgb(14 23 16 / 0%) 86%);
+    linear-gradient(to bottom, color-mix(in srgb, var(--ink) 77%, transparent) 0, color-mix(in srgb, var(--ink) 66%, transparent) 56px, color-mix(in srgb, var(--ink) 0%, transparent) 160px),
+    linear-gradient(to top, color-mix(in srgb, var(--ink) 61%, transparent) 0%, color-mix(in srgb, var(--ink) 57%, transparent) 40%, color-mix(in srgb, var(--ink) 48%, transparent) 62%, color-mix(in srgb, var(--ink) 0%, transparent) 86%);
 }
 
 .hero-content {
@@ -548,7 +550,7 @@ body[data-hero] .site-header {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  color: var(--mist);
+  color: var(--ground);
   font-weight: 600;
 }
 
@@ -558,7 +560,7 @@ body[data-hero] .site-header {
   bottom: var(--s24);
   z-index: 2;
   margin-left: -12px;
-  color: var(--mist);
+  color: var(--ground);
   transition: opacity 0.3s ease;
 }
 
@@ -585,7 +587,7 @@ body[data-hero] .site-header {
 @media (max-height: 500px) {
   /* A landscape phone puts the text on open sky, so the scrim goes even. */
   .hero-scrim {
-    background: rgb(14 23 16 / 72%);
+    background: color-mix(in srgb, var(--ink) 81%, transparent);
   }
 
   .hero h1 {
@@ -633,9 +635,9 @@ body[data-hero] .site-header {
   min-height: 460px;
   padding: var(--s24);
   overflow: hidden;
-  border: 1px solid var(--line);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-card);
-  background: var(--paper);
+  background: var(--peach);
   color: var(--ink);
   text-decoration: none;
   scroll-snap-align: start;
@@ -648,12 +650,12 @@ body[data-hero] .site-header {
 
 .door p {
   margin-top: var(--s8);
-  color: var(--stone);
+  color: var(--ink-secondary);
 }
 
 .door-go {
   margin-top: var(--s12);
-  color: var(--deep);
+  color: var(--ink);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -669,7 +671,7 @@ body[data-hero] .site-header {
   position: absolute;
   width: 62%;
   padding: 6px;
-  box-shadow: 0 var(--s8) var(--s32) rgb(14 23 16 / 22%);
+  box-shadow: 0 var(--s8) var(--s32) color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 /* The door crops the phone, so a placeholder's label has to sit near the top. */
@@ -679,18 +681,18 @@ body[data-hero] .site-header {
 }
 
 .door-teens {
-  --focus: var(--lawn);
-  border-color: var(--evergreen);
-  background: var(--evergreen);
-  color: var(--mist);
+  --focus: var(--sky-on-ink);
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .door-teens .door-go {
-  color: var(--lawn);
+  color: var(--sky-on-ink);
 }
 
 .door-teens p {
-  color: var(--sage);
+  color: var(--sand);
 }
 
 /* These two phones are anchored by their own height, so the card cuts the screen
@@ -837,7 +839,6 @@ body[data-hero] .site-header {
 
 .step {
   display: grid;
-  grid-template-columns: 96px 1fr;
   gap: var(--s24);
   align-items: center;
   counter-increment: step;
@@ -849,7 +850,7 @@ body[data-hero] .site-header {
 
 .step p {
   margin-top: var(--s4);
-  color: var(--stone);
+  color: var(--ink-secondary);
 }
 
 .step .phone {
@@ -869,7 +870,7 @@ body[data-hero] .site-header {
 
 .steps-also {
   margin-top: var(--s8);
-  color: var(--stone);
+  color: var(--ink-secondary);
 }
 
 @media (min-width: 768px) {
@@ -902,13 +903,13 @@ body[data-hero] .site-header {
 }
 
 .facts span {
-  color: var(--sage);
+  color: var(--sand);
 }
 
 .honest-line {
   margin-top: var(--s32);
   padding-top: var(--s24);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--sand);
   font-weight: 600;
 }
 
@@ -965,15 +966,15 @@ body[data-hero] .site-header {
   width: 100%;
   min-height: var(--s48);
   padding: var(--s12) var(--s16);
-  border: 1px solid var(--line);
+  border: 1px solid var(--ink-secondary);
   border-radius: var(--radius-control);
-  background: var(--paper);
+  background: var(--white);
   color: var(--ink);
   font: inherit;
 }
 
 .waitlist-row input::placeholder {
-  color: var(--stone);
+  color: var(--ink-secondary);
   opacity: 1;
 }
 
@@ -984,7 +985,7 @@ body[data-hero] .site-header {
 }
 
 .waitlist-status-error {
-  color: #b3261e;
+  color: var(--danger);
 }
 
 .waitlist-status.is-success {
@@ -998,7 +999,7 @@ body[data-hero] .site-header {
 
 .waitlist-status.is-success svg {
   flex: none;
-  color: var(--deep);
+  color: var(--success);
   animation: check-in 0.3s var(--ease) both;
 }
 
@@ -1065,7 +1066,7 @@ body[data-hero] .site-header {
 }
 
 .footer-note {
-  color: var(--sage);
+  color: var(--sand);
 }
 
 @media (min-width: 768px) {
@@ -1107,7 +1108,7 @@ body[data-hero] .site-header {
 
 .intro-copy p {
   margin-top: var(--s16);
-  color: var(--sage);
+  color: var(--sand);
 }
 
 /* The section crops the phone, so it reads as rising out of the page. */
@@ -1211,7 +1212,7 @@ body[data-hero] .site-header {
 }
 
 .statements .quiet {
-  color: var(--sage);
+  color: var(--sand);
   font-size: var(--text-body);
   font-weight: 400;
   line-height: 1.5;
@@ -1232,7 +1233,7 @@ body[data-hero] .site-header {
 
 .numbered li::before {
   content: counter(step) ".";
-  color: var(--deep);
+  color: var(--sky-text);
   font-weight: 700;
 }
 
@@ -1262,7 +1263,6 @@ body[data-hero] .site-header {
 
 .story-step {
   display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   gap: var(--s24);
   align-items: center;
   counter-increment: step;
@@ -1279,7 +1279,7 @@ body[data-hero] .site-header {
 
 .story-step p {
   margin-top: var(--s8);
-  color: var(--stone);
+  color: var(--ink-secondary);
 }
 
 .story-step .phone {
@@ -1345,8 +1345,8 @@ body[data-hero] .site-header {
 /* Teens: "This is the job." */
 .job {
   position: relative;
-  background: var(--evergreen);
-  color: var(--mist);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 .job .clip {
@@ -1362,7 +1362,7 @@ body[data-hero] .site-header {
   z-index: 1;
   pointer-events: none;
   /* Tuned by measuring the real frames, the same way as the Home hero. */
-  background: linear-gradient(to bottom, rgb(14 23 16 / 62%) 0, rgb(14 23 16 / 58%) 34%, rgb(14 23 16 / 0%) 64%);
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--ink) 70%, transparent) 0, color-mix(in srgb, var(--ink) 66%, transparent) 34%, color-mix(in srgb, var(--ink) 0%, transparent) 64%);
 }
 
 .job-copy {
@@ -1381,7 +1381,7 @@ body[data-hero] .site-header {
 @media (max-height: 500px) {
   /* A landscape phone puts the line further down the clip, so the scrim goes even. */
   .job-scrim {
-    background: rgb(14 23 16 / 60%);
+    background: color-mix(in srgb, var(--ink) 68%, transparent);
   }
 }
 
@@ -1403,14 +1403,14 @@ body[data-hero] .site-header {
 
 .ledger-col {
   padding: var(--s24);
-  border: 1px solid var(--line);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-card);
-  background: var(--paper);
+  background: var(--white);
 }
 
 .ledger-not {
-  border-color: var(--evergreen);
-  background: var(--evergreen);
+  border-color: var(--ink);
+  background: var(--ink);
 }
 
 .ledger h3 {
@@ -1421,7 +1421,7 @@ body[data-hero] .site-header {
 
 .ledger li {
   padding-block: var(--s12);
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--sand);
   font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
   line-height: 1.35;
 }
@@ -1451,11 +1451,11 @@ body[data-hero] .site-header {
 
 /* Parents: questions */
 .question {
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--sand);
 }
 
 .question:last-of-type {
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--sand);
 }
 
 .question summary {
@@ -1477,7 +1477,7 @@ body[data-hero] .site-header {
 .question summary::after {
   content: "+";
   flex: none;
-  color: var(--deep);
+  color: var(--sky-text);
   font-size: 1.5rem;
   font-weight: 400;
   line-height: 1;
@@ -1490,7 +1490,7 @@ body[data-hero] .site-header {
 
 .answer {
   padding-bottom: var(--s24);
-  color: var(--stone);
+  color: var(--ink-secondary);
 }
 
 .question[open] .answer {
@@ -1540,9 +1540,9 @@ body[data-hero] .site-header {
   gap: var(--s4);
   width: min(100%, 360px);
   padding: var(--s4);
-  border: 1px solid var(--line);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-pill);
-  background: var(--paper);
+  background: var(--white);
 }
 
 .tier-options label {
@@ -1557,18 +1557,18 @@ body[data-hero] .site-header {
 }
 
 #tier-quick:checked ~ .tier-options [for="tier-quick"] {
-  background: var(--deep);
-  color: var(--paper);
+  background: var(--ink);
+  color: var(--ground);
 }
 
 #tier-premium:checked ~ .tier-options [for="tier-premium"] {
-  background: var(--evergreen);
-  color: var(--sun);
+  background: var(--ink);
+  color: var(--premium);
 }
 
 #tier-quick:focus-visible ~ .tier-options [for="tier-quick"],
 #tier-premium:focus-visible ~ .tier-options [for="tier-premium"] {
-  outline: 2px solid var(--deep);
+  outline: 2px solid var(--sky-text);
   outline-offset: 2px;
 }
 
@@ -1644,7 +1644,7 @@ body[data-hero] .site-header {
 
 .doc-head .draft-badge {
   margin-block: var(--s16) 0;
-  color: var(--lawn);
+  color: var(--sky-on-ink);
 }
 
 .doc-body {
@@ -1677,9 +1677,9 @@ body[data-hero] .site-header {
   display: inline-block;
   margin-block: var(--s16);
   padding: var(--s4) var(--s12);
-  border: 1px solid var(--line);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-pill);
-  color: var(--deep);
+  color: var(--sky-text);
   font-size: var(--text-small);
   font-weight: 600;
 }
@@ -1687,9 +1687,9 @@ body[data-hero] .site-header {
 .support-card {
   margin-top: var(--s24);
   padding: var(--s24);
-  border: 1px solid var(--line);
+  border: 1px solid var(--sand);
   border-radius: var(--radius-card);
-  background: var(--paper);
+  background: var(--white);
 }
 
 .support-email {
