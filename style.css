@@ -13,7 +13,9 @@
   --sand: #ddd5c6; /* chipBorder: dividers, and secondary text on ink */
   --premium: #fbd08e; /* premium: the Premium tab */
   --danger: #a8322b; /* danger: errors */
-  --success: #0b7f3d; /* success: the waitlist check */
+  --success: #0b7f3d; /* success: the waitlist check, the scene's check */
+  --sky: #42a7fa; /* sky: the teen in the How a gig works scene */
+  --palm: #677a4d; /* palm: trees in the scene */
 
   --radius-control: 4px; /* buttons, inputs */
   --radius-card: 8px; /* cards, panels */
@@ -219,6 +221,35 @@ a {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
+}
+
+/* Press: a slight squeeze. Hover and focus: the soft salmon light the app's main
+   button gives off, on its own layer so only its opacity moves. */
+.button {
+  position: relative;
+  transition: transform 0.15s var(--ease);
+}
+
+.button:active {
+  transform: scale(0.98);
+}
+
+.button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent),
+    0 6px 20px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  pointer-events: none;
+}
+
+.button:hover::after,
+.button:focus-visible::after {
+  opacity: 1;
 }
 
 .button-lawn {
@@ -568,15 +599,35 @@ body[data-hero] .site-header {
   opacity: 0;
 }
 
-.hero h1,
-.hero-line {
+/* Once, on load: the two headline lines, then the line under them, then the
+   buttons, 120 ms apart (under 1 s in all). The video fades in over its poster
+   when it starts (.clip.is-playing). */
+.hero-l {
+  display: block;
+}
+
+.hero-l,
+.hero-line,
+.hero-actions {
   animation: rise 0.6s var(--ease) both;
+}
+
+.hero-l + .hero-l {
+  animation-delay: 0.12s;
+}
+
+.hero-line {
+  animation-delay: 0.24s;
+}
+
+.hero-actions {
+  animation-delay: 0.36s;
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(var(--s16));
+    transform: translateY(var(--s12));
   }
   to {
     opacity: 1;
@@ -820,13 +871,19 @@ body[data-hero] .site-header {
   }
 }
 
+/* Desktop pointers only: the phone in a door lifts and tilts a little. Separate
+   translate and rotate, so each phone's own placement transform stays. */
 @media (hover: hover) and (min-width: 1024px) {
-  .door {
-    transition: transform 0.2s var(--ease);
+  .door .phone {
+    transition:
+      translate 0.25s var(--ease),
+      rotate 0.25s var(--ease);
   }
 
-  .door:hover {
-    transform: translateY(-3px);
+  .door:hover .phone,
+  .door:focus-visible .phone {
+    translate: 0 -6px;
+    rotate: -1.5deg;
   }
 }
 
@@ -1282,64 +1339,263 @@ body[data-hero] .site-header {
   color: var(--ink-secondary);
 }
 
-.story-step .phone {
-  box-shadow: none;
-}
-
-.story-stage {
-  display: none;
-}
-
 @media (min-width: 768px) {
-  .story-steps {
-    grid-template-columns: 1fr 1fr;
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     gap: var(--s64);
+    align-items: center;
+  }
+
+  .story .gig-scene {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+  }
+
+  .story-steps {
+    grid-column: 1;
+    grid-row: 1;
   }
 }
 
-.story.is-pinned {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: var(--s64);
-  align-items: start;
+/* Home and Teens: "How a gig works", a made-up neighborhood drawn in the app's
+   colors. Still, it shows all three beats at once (no script, reduced motion).
+   When it comes into view the script adds .is-live: one 9 s loop plays the
+   beats and lights the matching step; .is-paused holds it while off screen.
+   The drawing moves only by transform and opacity; the step titles switch
+   color. */
+.gig-scene {
+  max-width: 640px;
+  margin: 0 0 var(--s48);
 }
 
-.story.is-pinned .story-steps {
-  display: block;
-}
-
-.story.is-pinned .story-step {
-  display: flex;
-  align-items: center;
-  min-height: 72vh;
-}
-
-.story.is-pinned .story-step > .phone {
-  display: none;
-}
-
-.story.is-pinned .story-stage {
-  position: sticky;
-  top: calc(var(--header) + var(--s32));
-  display: block;
-  width: min(300px, calc((100vh - var(--header) - var(--s64)) * 0.462));
-}
-
-.story-screens {
-  position: relative;
+.gig-scene svg {
   width: 100%;
-  height: 100%;
+  height: auto;
 }
 
-.story-screen {
+.gs-street {
+  fill: var(--white);
+  stroke: var(--sand);
+}
+
+.gs-peach {
+  fill: var(--peach);
+}
+
+.gs-cream {
+  fill: var(--ground);
+}
+
+.gs-lane {
+  fill: none;
+  stroke: var(--sand);
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+  stroke-linecap: round;
+}
+
+.gs-tree {
+  fill: var(--palm);
+  fill-opacity: 0.3;
+}
+
+.gs-house {
+  fill: var(--white);
+  stroke: var(--sand);
+  stroke-width: 1.5;
+}
+
+.gs-pin-body {
+  fill: var(--accent);
+  stroke: var(--white);
+  stroke-width: 2;
+}
+
+.gs-pin-dot {
+  fill: var(--white);
+}
+
+.gs-chip {
+  fill: var(--white);
+  stroke: var(--sand);
+}
+
+.gs-chip-text {
+  fill: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.gs-teen-dot {
+  fill: var(--sky);
+  stroke: var(--white);
+  stroke-width: 3;
+}
+
+.gs-check-dot {
+  fill: var(--success);
+}
+
+.gs-check-mark {
+  fill: none;
+  stroke: var(--white);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gs-star {
+  fill: var(--accent);
+}
+
+/* Still: the teen has arrived at the pin. */
+.gs-teen {
+  transform: translate(226px, -40px);
+}
+
+.gs-check {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.scene-steps > li {
+  position: relative;
+}
+
+.scene-steps > li::after {
+  content: "";
   position: absolute;
-  inset: 0;
+  top: calc(var(--s12) * -1);
+  left: 0;
+  width: var(--s32);
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
   opacity: 0;
-  transition: opacity 0.3s var(--ease);
 }
 
-.story-screen.is-active {
-  opacity: 1;
+.scene.is-live .gs-pin {
+  animation: gs-pin 9s infinite;
+}
+
+.scene.is-live .gs-tag {
+  animation: gs-tag 9s infinite;
+}
+
+.scene.is-live .gs-teen {
+  animation: gs-teen 9s ease-in-out infinite;
+}
+
+.scene.is-live .gs-check {
+  animation: gs-check 9s infinite;
+}
+
+.scene.is-live .gs-stars {
+  animation: gs-stars 9s infinite;
+}
+
+.scene.is-live .scene-steps > li:nth-child(1)::after {
+  animation: gs-bar-1 9s infinite;
+}
+
+.scene.is-live .scene-steps > li:nth-child(2)::after {
+  animation: gs-bar-2 9s infinite;
+}
+
+.scene.is-live .scene-steps > li:nth-child(3)::after {
+  animation: gs-bar-3 9s infinite;
+}
+
+.scene.is-live .scene-steps > li:nth-child(1) h3 {
+  animation: gs-step-1 9s infinite;
+}
+
+.scene.is-live .scene-steps > li:nth-child(2) h3 {
+  animation: gs-step-2 9s infinite;
+}
+
+.scene.is-live .scene-steps > li:nth-child(3) h3 {
+  animation: gs-step-3 9s infinite;
+}
+
+.scene.is-paused .gig-scene *,
+.scene.is-paused .scene-steps > li::after,
+.scene.is-paused .scene-steps h3 {
+  animation-play-state: paused;
+}
+
+@keyframes gs-pin {
+  0%, 3% { opacity: 0; transform: translateY(-36px); animation-timing-function: ease-in; }
+  9% { opacity: 1; transform: translateY(0); animation-timing-function: ease-out; }
+  11.5% { transform: translateY(-6px); animation-timing-function: ease-in; }
+  14%, 94% { opacity: 1; transform: translateY(0); }
+  98%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+@keyframes gs-tag {
+  0%, 12% { opacity: 0; transform: translateY(4px); }
+  17%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes gs-teen {
+  0%, 33% { opacity: 0; transform: translate(0, 0); }
+  36% { opacity: 1; transform: translate(0, 0); }
+  52% { transform: translate(226px, 0); }
+  60%, 94% { opacity: 1; transform: translate(226px, -40px); }
+  98%, 100% { opacity: 0; transform: translate(226px, -40px); }
+}
+
+@keyframes gs-check {
+  0%, 66% { opacity: 0; transform: scale(0.4); }
+  71% { opacity: 1; transform: scale(1.12); }
+  74%, 94% { opacity: 1; transform: scale(1); }
+  98%, 100% { opacity: 0; transform: scale(1); }
+}
+
+@keyframes gs-stars {
+  0%, 72% { opacity: 0; transform: translateY(6px); }
+  78%, 94% { opacity: 1; transform: none; }
+  98%, 100% { opacity: 0; transform: none; }
+}
+
+@keyframes gs-bar-1 {
+  0%, 31% { opacity: 1; }
+  34%, 100% { opacity: 0; }
+}
+
+@keyframes gs-bar-2 {
+  0%, 31% { opacity: 0; }
+  34%, 64% { opacity: 1; }
+  67%, 100% { opacity: 0; }
+}
+
+@keyframes gs-bar-3 {
+  0%, 64% { opacity: 0; }
+  67%, 95% { opacity: 1; }
+  98%, 100% { opacity: 0; }
+}
+
+/* The step in play is full ink; the others drop to the secondary ink, which
+   still reads at AA. */
+@keyframes gs-step-1 {
+  0%, 32% { color: var(--ink); }
+  34%, 100% { color: var(--ink-secondary); }
+}
+
+@keyframes gs-step-2 {
+  0%, 31% { color: var(--ink-secondary); }
+  33%, 64% { color: var(--ink); }
+  66%, 100% { color: var(--ink-secondary); }
+}
+
+@keyframes gs-step-3 {
+  0%, 64% { color: var(--ink-secondary); }
+  66%, 96% { color: var(--ink); }
+  98%, 100% { color: var(--ink-secondary); }
 }
 
 /* Teens: "This is the job." */
@@ -1535,6 +1791,7 @@ body[data-hero] .site-header {
 }
 
 .tier-options {
+  position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: var(--s4);
@@ -1545,7 +1802,25 @@ body[data-hero] .site-header {
   background: var(--white);
 }
 
+/* The pill behind the chosen option slides between the two. */
+.tier-options::before {
+  content: "";
+  position: absolute;
+  top: var(--s4);
+  bottom: var(--s4);
+  left: var(--s4);
+  width: calc((100% - var(--s12)) / 2);
+  border-radius: var(--radius-pill);
+  background: var(--ink);
+  transition: transform 0.25s var(--ease);
+}
+
+#tier-premium:checked ~ .tier-options::before {
+  transform: translateX(calc(100% + var(--s4)));
+}
+
 .tier-options label {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1557,12 +1832,10 @@ body[data-hero] .site-header {
 }
 
 #tier-quick:checked ~ .tier-options [for="tier-quick"] {
-  background: var(--ink);
   color: var(--ground);
 }
 
 #tier-premium:checked ~ .tier-options [for="tier-premium"] {
-  background: var(--ink);
   color: var(--premium);
 }
 
@@ -1712,7 +1985,13 @@ body[data-hero] .site-header {
     transition: none !important;
   }
 
-  .door:hover {
+  .door:hover .phone,
+  .door:focus-visible .phone {
+    translate: none;
+    rotate: none;
+  }
+
+  .button:active {
     transform: none;
   }
 

@@ -193,67 +193,26 @@
     items.forEach((item) => seen.observe(item));
   }
 
-  // Teens: on wide screens one phone stays pinned while the steps scroll past
-  // it. CSS sticky does the pinning, so the browser keeps full control of the
-  // scroll; this only swaps the screen. Phones, short screens and reduced
-  // motion keep the plain stacked steps, which is also the no-script layout.
-  function setUpStory() {
-    const story = document.querySelector('.story');
-    // No step has a phone (the map shots were removed): nothing to pin.
-    if (!story || reduceMotion || !story.querySelector('.story-step .phone')) return;
+  // Home and Teens: the "How a gig works" scene plays only while it's on screen
+  // and holds where it is when it leaves. No script or reduced motion: the
+  // still picture with all three beats.
+  function setUpScenes() {
+    const figures = document.querySelectorAll('.scene .gig-scene');
+    if (reduceMotion || figures.length === 0) return;
 
-    const wide = window.matchMedia('(min-width: 768px) and (min-height: 600px)');
-    const steps = [...story.querySelectorAll('.story-step')];
-    let screens = [];
-
-    const show = (index) => {
-      screens.forEach((screen, i) => {
-        screen.classList.toggle('is-active', i === index);
-        screen.setAttribute('aria-hidden', String(i !== index));
-      });
-    };
-
-    const buildStage = () => {
-      const stage = document.createElement('div');
-      stage.className = 'phone story-stage';
-      const holder = document.createElement('div');
-      holder.className = 'story-screens';
-      screens = steps.map((step) => {
-        const screen = document.createElement('div');
-        screen.className = 'story-screen';
-        screen.append(...step.querySelector('.phone').cloneNode(true).childNodes);
-        screen.querySelectorAll('img').forEach((img) => {
-          img.loading = 'eager';
+    const watch = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const scene = entry.target.closest('.scene');
+          if (entry.isIntersecting) scene.classList.add('is-live');
+          scene.classList.toggle('is-paused', !entry.isIntersecting);
         });
-        holder.append(screen);
-        return screen;
-      });
-      stage.append(holder);
-      story.append(stage);
-      show(0);
-
-      const centerLine = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) show(steps.indexOf(entry.target));
-          });
-        },
-        { rootMargin: '-50% 0px -50% 0px' }
-      );
-      steps.forEach((step) => centerLine.observe(step));
-    };
-
-    const applyLayout = () => {
-      if (wide.matches && screens.length === 0) buildStage();
-      story.classList.toggle('is-pinned', wide.matches);
-    };
-
-    wide.addEventListener('change', applyLayout);
-    applyLayout();
+      },
+      { threshold: 0.3 }
+    );
+    figures.forEach((figure) => watch.observe(figure));
   }
 
-  // <details> opens by itself. Closing has no browser animation, so the answer
-  // fades out first. With reduced motion it just closes.
   function setUpQuestions() {
     if (reduceMotion) return;
 
@@ -276,6 +235,6 @@
   setUpWaitlistSuccess();
   setUpVideos();
   setUpEntrances();
-  setUpStory();
+  setUpScenes();
   setUpQuestions();
 })();
