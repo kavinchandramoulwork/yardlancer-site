@@ -1966,6 +1966,100 @@ body[data-hero] .site-header {
   margin-bottom: var(--s16);
 }
 
+.doc-title,
+.doc-body {
+  overflow-wrap: anywhere;
+}
+
+.doc-list {
+  margin-bottom: var(--s16);
+  padding-left: 1.25em;
+  list-style: disc;
+}
+
+.doc-list li {
+  margin-bottom: var(--s8);
+}
+
+.doc-table {
+  width: 100%;
+  margin-bottom: var(--s24);
+  border-collapse: collapse;
+}
+
+.doc-table th,
+.doc-table td {
+  padding: var(--s12) var(--s12) var(--s12) 0;
+  border-bottom: 1px solid var(--sand);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+
+/* A phone, or big text: each row becomes a short block. */
+@media screen and (max-width: 40em) {
+  .doc-table,
+  .doc-table tbody,
+  .doc-table tr,
+  .doc-table td {
+    display: block;
+  }
+
+  .doc-table thead {
+    display: none;
+  }
+
+  .doc-table tr {
+    padding-block: var(--s16);
+    border-bottom: 1px solid var(--sand);
+  }
+
+  .doc-table td {
+    padding: 0;
+    border: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .doc-table td + td {
+    margin-top: var(--s8);
+  }
+
+  .doc-table td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--ink-secondary);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+}
+
+@media print {
+  body:has(.doc-body) :is(.skip-link, .site-header, .site-footer, .menu) {
+    display: none;
+  }
+
+  .doc-head,
+  .doc-head .draft-badge {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: #000;
+  }
+
+  .doc-body {
+    padding-block: var(--s16) 0;
+  }
+
+  .doc-heading {
+    break-after: avoid;
+  }
+
+  .doc-table tr,
+  .doc-list li {
+    break-inside: avoid;
+  }
+}
+
 .draft-badge {
   display: inline-block;
   margin-block: var(--s16);
