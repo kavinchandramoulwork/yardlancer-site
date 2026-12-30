@@ -1915,6 +1915,15 @@ body[data-hero] .site-header {
   padding-block: var(--s64);
 }
 
+.doc-head-short {
+  padding-block: var(--s24);
+}
+
+.doc-body .tap {
+  display: inline-block;
+  padding-block: var(--s12);
+}
+
 .doc-head .draft-badge {
   margin-block: var(--s16) 0;
   color: var(--sky-on-ink);
